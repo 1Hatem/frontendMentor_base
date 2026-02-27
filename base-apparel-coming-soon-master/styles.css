@@ -1,0 +1,207 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: hsl(0, 36%, 70%);
+    --red-error: hsl(0, 93%, 68%);
+    --heading-color: hsl(0, 6%, 24%);
+    --gradient-color1: hsl(0, 80%, 86%);
+    --gradient-color2: hsl(0, 74%, 74%);
+}
+
+html {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 15px;
+    color: var(--primary-color);
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+body {
+    width: 100%;
+    position: relative;
+}
+
+.bg-main {
+    background: url('./images/bg-pattern-desktop.svg') no-repeat;
+    background-size: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 550px;
+    max-width: 1440px;
+    margin: 0 auto;
+    background-color: white; 
+}
+
+.main-content {
+    padding: 60px 0 60px 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.logo {
+    margin-bottom: 100px;
+    width: 120px;
+}
+
+h1 {
+    display: flex;
+    flex-direction: column;
+    font-size: 55px;
+    letter-spacing: 12px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+    color: var(--heading-color);
+}
+
+h1 span {
+    font-weight: 300;
+    color: var(--primary-color);
+}
+
+h1 span:first-child {
+    color: var(--primary-color);
+}
+
+h1 span:nth-child(2),
+h1 span:nth-child(3) {
+    color: var(--heading-color); 
+    font-weight: 600;
+}
+
+p {
+    line-height: 1.5;
+    max-width: 400px;
+    margin-bottom: 30px;
+}
+
+.email-box {
+    border: 1px solid var(--primary-color);
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    max-width: 400px;
+    position: relative;
+}
+
+.email-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    border-radius: 40px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'Josefin Sans', sans-serif;
+    background: transparent;
+}
+
+.email-box input::placeholder {
+    color: var(--primary-color);
+    opacity: 0.6;
+}
+
+.email-box .error-icon {
+    display: none;
+    position: absolute;
+    right: 80px;
+}
+
+.email-box .img-btn {
+    border: none;
+    cursor: pointer;
+    padding: 14px 35px;
+    border-radius: 40px;
+    background: linear-gradient(135deg, var(--gradient-color1), var(--gradient-color2));
+    box-shadow: 0 6px 12px var(--primary-color);
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.email-box .img-btn:hover {
+    opacity: 0.7;
+}
+
+.error-mes {
+    display: none;
+    margin: 8px 0 0 20px;
+    font-weight: 400;
+    color: var(--red-error);
+    font-size: 13px;
+}
+
+.hero-image {
+    background: url('./images/ChatGPT\ Image\ Feb\ 27\,\ 2026\,\ 02_48_28\ AM.png') no-repeat;
+    background-size: cover;
+    width: 100%;
+    height: 100vh;
+}
+
+@media (max-width: 900px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content {
+        padding: 60px 40px;
+        text-align: center;
+        align-items: center;
+    }
+
+    .logo {
+        margin-bottom: 60px;
+    }
+
+    h1 {
+        font-size: 45px;
+        letter-spacing: 8px;
+        align-items: center;
+    }
+
+    p {
+        text-align: center;
+    }
+
+    .hero-image {
+        height: 300px;
+        background: url('./images/ChatGPT\ Image\ Feb\ 27\,\ 2026\,\ 02_48_28\ AM.png') no-repeat;
+        background-size: cover;
+        order: -1;
+    }
+}
+
+@media (max-width: 376px) {
+    .main-content {
+        padding: 40px 20px;
+    }
+
+    h1 {
+        font-size: 35px;
+        letter-spacing: 6px;
+    }
+
+    .email-box .img-btn {
+        padding: 14px 25px;
+    }
+
+    .email-box .error-icon {
+        right: 70px;
+    }
+}
